@@ -1,0 +1,351 @@
+[versions]
+# Base libraries
+kotlin = "2.0.0"
+kotlin-coroutines = "1.6.4"
+kotlin-atomicfu = "0.20.2"
+# Gradle plugins
+sponge = "0.2.1-SNAPSHOT"
+loom = "1.18.4"
+mixinGradle = "0.7.+"
+forgegradle = "6.+"
+# Core mod dependencies
+cc-tweaked = "1.121.0"
+broccolium = "2.1.0"
+tweakium = "2.1.0"
+peripheralium = "2.1.0"
+broccolium-jjar = "[2.1.0, 2.2.0)"
+tweakium-jjar = "[2.1.0, 2.2.0)"
+peripheralium-jjar = "[2.1.0, 2.2.0)"
+mixin = "0.8.5"
+# Fabric dependencies
+fabric-api = "0.116.14+1.21.1"
+fabric-loader = "0.18.4"
+fabric-kotlin = "1.11.0+kotlin.2.0.0"
+forgeconfigapirt-fabric = "21.1.6"
+modmenu = "11.0.1"
+# NeoForge dependencies
+neoforge = "21.1.265"
+forge-kotlin = "5.9.0"
+parchment = "2024.11.17"
+parchmentMc = "1.21.1"
+testiarium = "2.1.0"
+# Extra mod dependencies
+cloth-config = "15.0.140"
+architectury = "13.0.8"
+
+# Dev mod dependenceis
+jei = "19.27.0.340"
+rei = "16.0.799"
+emi = "1.1.22+1.21.1"
+
+# Shared integration mod dependency
+
+# Integration mod dependencies (fabric)
+additional-lanterns-fabric = "ymRorJav"
+supermartijn642s-core-lib-fabric = "holOgWrB"
+alloy-forgery = "czJc7eUX"
+owo-lib = "JB1fLQnc"
+endec = "0.1.5.1"
+endec-gson = "0.1.3.1"
+endec-jankson = "0.1.3.1"
+endec-netty = "0.1.2"
+automobility-fabric = "vvzu2A6h"
+emi-fabric = "on5GT1qh"
+natures-compass-fabric = "dtrDpgsF"
+techreborn = "CNwZZ4FD"
+reborncore = "QtkC5plA"
+tomstorage-fabric = "GwLz79tK"
+universal-shops = "BfXSBkjs"
+teamreborn-energy = "4.1.0"
+
+# Integration mod dependencies (forge)
+hostile-networks = "ikdLP02G" # Hostile Neural Networks 1.21.1 6.5.1
+extra-hnn = "8531861" # Extra HNN 1.21.1 2.2.5 NeoForge
+placebo = "1Ypo4tf4" # Placebo 1.21.1 9.9.2
+additional-lanterns-forge = "8KgjK1wm"
+supermartijn642s-core-lib-forge = "hcYSe7v7"
+ae2-forge = "kfyIqgJ6"
+extendedae = "8273365"
+glodium = "pfbmdJ3b"
+ars-nouveau = "7IK2KsiH"
+automobility-forge = "PHugwn1A"
+create-forge = "UjX6dr61"
+deep-resonance = "Ovv8ukvh"
+rftools-base = "f8Tk2cfj"
+mcjtylib = "9B2CiAN5"
+easyvillagers = "uXQvvtUt"
+emi-forge = "5sIPA1To"
+flux-networks = "6089446"
+gregtech = "iFPVZs0V" # GTCEu 1.21.1 7.0.2 (latest published NeoForge version)
+integrateddynamics = "tG3ZKTep"
+commoncapabilities = "c50bCinZ"
+cyclopscore = "vEjxRv40"
+kubejs-forge = "F2nzeC19"
+rhino-forge = "cQ4POTah"
+natures-compass-forge = "nFniEtJV"
+occultism = "84xuG5rN"
+curios-forge = "yohfFbgD"
+geckolib-forge = "tPkJmim6"
+smartbrainlib = "O5EpeqI3"
+modonomicon = "wejDIAHy"
+powah-forge = "1prWLuga"
+cloth-config-forge = "izKINKFg"
+guideme = "rduAfwb7"
+projecte = "6611984"
+theurgy = "KvM1ocNj"
+tomstorage-forge = "x8jcBWWG"
+
+[libraries]
+# Base libraries
+kotlin-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlin-coroutines" }
+kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
+kotlin-atomicfu = {module = "org.jetbrains.kotlinx:atomicfu-jvm", version.ref = "kotlin-atomicfu"}
+
+# Core mod dependencies
+cc-tweaked-common-api = {module = "cc.tweaked:cc-tweaked-1.21.1-common-api", version.ref = "cc-tweaked"}
+cc-tweaked-common = {module = "cc.tweaked:cc-tweaked-1.21.1-common", version.ref = "cc-tweaked"}
+cc-tweaked-core = {module = "cc.tweaked:cc-tweaked-1.21.1-core", version.ref = "cc-tweaked"}
+common-config = {module = "fuzs.forgeconfigapiport:forgeconfigapiport-common-neoforgeapi", version.ref = "forgeconfigapirt-fabric"}
+broccolium-core = {module = "site.siredvin:broccolium-common-1.21.1", version.ref = "broccolium"}
+tweakium-core = {module = "site.siredvin:tweakium-common-1.21.1", version.ref = "tweakium"}
+peripheralium-core = {module = "site.siredvin:peripheralium-common-1.21.1", version.ref = "peripheralium"}
+emi-common = {module = "maven.modrinth:emi", version.ref="emi-forge"}
+mixin = { module = "org.spongepowered:mixin", version.ref = "mixin" }
+
+# Fabric mod dependencies
+fabric-loader = {module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader"}
+fabric-api = {module = "net.fabricmc.fabric-api:fabric-api", version.ref="fabric-api"}
+fabric-kotlin = {module = "net.fabricmc:fabric-language-kotlin", version.ref = "fabric-kotlin"}
+fabric-config = {module = "fuzs.forgeconfigapiport:forgeconfigapiport-fabric", version.ref = "forgeconfigapirt-fabric"}
+cc-tweaked-fabric-api = {module = "cc.tweaked:cc-tweaked-1.21.1-fabric-api", version.ref = "cc-tweaked"}
+cc-tweaked-fabric = {module = "cc.tweaked:cc-tweaked-1.21.1-fabric", version.ref = "cc-tweaked"}
+broccolium-fabric = {module = "site.siredvin:broccolium-fabric-1.21.1", version.ref = "broccolium"}
+tweakium-fabric = {module = "site.siredvin:tweakium-fabric-1.21.1", version.ref = "tweakium"}
+peripheralium-fabric = {module = "site.siredvin:peripheralium-fabric-1.21.1", version.ref = "peripheralium"}
+modmenu = {module = "maven.modrinth:modmenu", version.ref="modmenu"}
+emi-fabric = {module="maven.modrinth:emi", version.ref="emi-fabric"}
+
+# Forge mod dependencies
+cc-tweaked-forge =  {module = "cc.tweaked:cc-tweaked-1.21.1-forge", version.ref="cc-tweaked"}
+forge-kotlin = {module = "thedarkcolour:kotlinforforge-neoforge", version.ref = "forge-kotlin"}
+broccolium-forge = {module = "site.siredvin:broccolium-forge-1.21.1", version.ref = "broccolium"}
+tweakium-forge = {module = "site.siredvin:tweakium-forge-1.21.1", version.ref = "tweakium"}
+peripheralium-forge = {module = "site.siredvin:peripheralium-forge-1.21.1", version.ref = "peripheralium"}
+broccolium-jjar-forge = {module = "site.siredvin:broccolium-forge-1.21.1", version.ref = "broccolium-jjar"}
+tweakium-jjar-forge = {module = "site.siredvin:tweakium-forge-1.21.1", version.ref = "tweakium-jjar"}
+peripheralium-jjar-forge = {module = "site.siredvin:peripheralium-forge-1.21.1", version.ref = "peripheralium-jjar"}
+emi-forge = {module="maven.modrinth:emi", version.ref="emi-forge"}
+kubejs-forge = {module="maven.modrinth:kubejs", version.ref="kubejs-forge"}
+rhino-forge = {module="maven.modrinth:rhino", version.ref="rhino-forge"}
+
+# Dev mod dependencies
+jei-forge = { module = "mezz.jei:jei-1.21.1-neoforge", version.ref = "jei" }
+rei-fabric = {module = "me.shedaniel:RoughlyEnoughItems-fabric", version.ref = "rei"}
+
+# Testing
+testiarium-core = { module = "site.siredvin:testiarium-core-1.21.1", version.ref = "testiarium" }
+testiarium-forge = { module = "site.siredvin:testiarium-forge-1.21.1", version.ref = "testiarium" }
+testiarium-fabric = { module = "site.siredvin:testiarium-fabric-1.21.1", version.ref = "testiarium" }
+
+# Extra mod dependency
+cloth-config-forge = {module = "me.shedaniel.cloth:cloth-config-forge", version.ref = "cloth-config"}
+cloth-config-fabric = {module = "me.shedaniel.cloth:cloth-config-fabric", version.ref = "cloth-config"}
+
+architectury-forge = {module = "dev.architectury:architectury-neoforge", version.ref="architectury"}
+architectury-fabric = {module = "dev.architectury:architectury-fabric", version.ref="architectury"}
+
+
+
+# Fabric integration dependencies
+owo-lib = { module = "maven.modrinth:owo-lib", version.ref = "owo-lib"}
+endec = { module = "io.wispforest:endec", version.ref = "endec"}
+endec-gson = { module = "io.wispforest.endec:gson", version.ref = "endec-gson"}
+endec-jankson = { module = "io.wispforest.endec:jankson", version.ref = "endec-jankson"}
+endec-netty = { module = "io.wispforest.endec:netty", version.ref = "endec-netty"}
+teamreborn-energy = {module = "teamreborn:energy", version.ref = "teamreborn-energy"}
+nature-compass-fabric = {module = "maven.modrinth:natures-compass", version.ref="natures-compass-fabric"}
+
+tomstorage-fabric = {module = "maven.modrinth:toms-storage", version.ref="tomstorage-fabric"}
+
+techreborn = {module = "maven.modrinth:techreborn", version.ref="techreborn"}
+reborncore = {module = "maven.modrinth:reborncore", version.ref="reborncore"}
+
+additional-lanterns-fabric = {module = "maven.modrinth:additional-lanterns", version.ref="additional-lanterns-fabric"}
+supermartijn642s-core-lib-fabric = {module = "maven.modrinth:supermartijn642s-core-lib", version.ref="supermartijn642s-core-lib-fabric"}
+
+alloy-forgery = {module = "maven.modrinth:alloy-forgery", version.ref="alloy-forgery"}
+
+universal-shops = {module = "maven.modrinth:universal-shops", version.ref="universal-shops"}
+
+automobility-fabric = {module = "maven.modrinth:automobility", version.ref="automobility-fabric"}
+
+# Forge integration dependencies
+hostile-networks = {module = "maven.modrinth:hostile-neural-networks", version.ref = "hostile-networks"}
+extra-hnn = {module = "curse.maven:extra-hostile-neural-networks-1162278", version.ref = "extra-hnn"}
+placebo = {module = "maven.modrinth:placebo", version.ref = "placebo"}
+occultism = {module = "maven.modrinth:occultism", version.ref = "occultism"}
+theurgy = {module = "maven.modrinth:theurgy", version.ref = "theurgy"}
+curios-forge = {module = "maven.modrinth:curios", version.ref = "curios-forge"}
+geckolib-forge = {module = "maven.modrinth:geckolib", version.ref = "geckolib-forge"}
+smartbrainlib = {module = "maven.modrinth:smartbrainlib", version.ref = "smartbrainlib"}
+modonomicon = {module = "maven.modrinth:modonomicon", version.ref="modonomicon"}
+ae2-forge = {module = "maven.modrinth:ae2", version.ref = "ae2-forge"}
+extendedae = {module = "curse.maven:ex-pattern-provider-892005", version.ref = "extendedae"}
+glodium = {module = "maven.modrinth:glodium", version.ref="glodium"}
+ars-nouveau = {module = "maven.modrinth:ars-nouveau", version.ref="ars-nouveau"}
+create-forge = {module = "maven.modrinth:create", version.ref="create-forge"}
+projecte = {module = "curse.maven:projecte-226410", version.ref="projecte"}
+
+easyvillagers = {module = "maven.modrinth:easy-villagers", version.ref="easyvillagers"}
+
+integrateddynamics = {module = "maven.modrinth:integrated-dynamics", version.ref="integrateddynamics"}
+commoncapabilities = {module = "maven.modrinth:common-capabilities", version.ref="commoncapabilities"}
+cyclopscore = {module = "maven.modrinth:cyclops-core", version.ref="cyclopscore"}
+
+nature-compass-forge = {module = "maven.modrinth:natures-compass", version.ref="natures-compass-forge"}
+
+tomstorage-forge = {module = "maven.modrinth:toms-storage", version.ref="tomstorage-forge"}
+
+mcjtylib = {module = "maven.modrinth:mcjtylib", version.ref="mcjtylib"}
+rftools-base = {module = "maven.modrinth:rftools-base", version.ref = "rftools-base"}
+deep-resonance = {module = "maven.modrinth:deep-resonance", version.ref="deep-resonance"}
+
+additional-lanterns-forge = {module = "maven.modrinth:additional-lanterns", version.ref="additional-lanterns-forge"}
+supermartijn642s-core-lib-forge = {module = "maven.modrinth:supermartijn642s-core-lib", version.ref="supermartijn642s-core-lib-forge"}
+
+powah-forge = {module = "maven.modrinth:powah", version.ref="powah-forge"}
+powah-cloth-config-forge = {module = "maven.modrinth:cloth-config", version.ref="cloth-config-forge"}
+guideme = {module = "maven.modrinth:guideme", version.ref="guideme"}
+automobility-forge = {module = "maven.modrinth:automobility", version.ref="automobility-forge"}
+flux-networks = {module = "curse.maven:flux-networks-248020", version.ref="flux-networks"}
+gtceu = {module = "maven.modrinth:gregtechceu-modern", version.ref="gregtech"}
+[plugins]
+kotlin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+vanillaGradle = { id = "org.spongepowered.gradle.vanilla", version.ref = "sponge"}
+loom = {id = "fabric-loom", version.ref = "loom"}
+mixinGradle = { id = "org.spongepowered.mixin", version.ref = "mixinGradle" }
+
+[bundles]
+kotlin = ["kotlin-stdlib", "kotlin-coroutines", "kotlin-atomicfu"]
+cccommon = ["cc-tweaked-common", "cc-tweaked-common-api", "cc-tweaked-core", "peripheralium-core", "tweakium-core", "broccolium-core", "emi-common"]
+cccommon-minimal = ["cc-tweaked-common", "cc-tweaked-common-api", "cc-tweaked-core", "peripheralium-core", "tweakium-core", "broccolium-core"]
+apicommon = ["common-config"]
+ccfabric = ["cc-tweaked-fabric", "cc-tweaked-core", ]
+fabric-core = ["fabric-loader"]
+fabric-include = ["peripheralium-fabric", "tweakium-fabric", "broccolium-fabric"]
+fabric = ["fabric-api", "fabric-kotlin", "fabric-config"]
+forge-raw = ["forge-kotlin"]
+forge-base = ["cc-tweaked-forge"]
+forge-include = ["peripheralium-forge", "tweakium-forge", "broccolium-forge"]
+forge-jjar = ["broccolium-jjar-forge", "tweakium-jjar-forge", "peripheralium-jjar-forge"]
+
+# Minecraft
+externalMods-forge-runtime = [
+    "architectury-forge",
+    "jei-forge",
+]
+externalMods-fabric-runtime = [
+    "architectury-fabric",
+    "cloth-config-fabric",
+    "modmenu",
+]
+
+# Integration dependencies
+externalMods-fabric-integrations-api = [
+    "teamreborn-energy"
+]
+
+externalMods-fabric-integrations-full = [
+    "nature-compass-fabric",
+    "tomstorage-fabric",
+    "techreborn",
+    "reborncore",
+    "additional-lanterns-fabric",
+    "supermartijn642s-core-lib-fabric",
+    "alloy-forgery",
+    "owo-lib",
+    "universal-shops",
+#    "automobility-fabric",
+    "emi-fabric",
+]
+externalMods-fabric-integrations-active = [
+    "nature-compass-fabric",
+    "tomstorage-fabric",
+    "techreborn",
+    "additional-lanterns-fabric",
+    "alloy-forgery",
+    "emi-fabric",
+]
+externalMods-fabric-integrations-activedep = [
+    "reborncore",
+    "owo-lib",
+    "supermartijn642s-core-lib-fabric",
+]
+externalMods-fabric-integrations-raw-full = []
+externalMods-fabric-integrations-raw-active = []
+
+externalMods-forge-integrations-full = [
+    "occultism",
+    "curios-forge",
+    "smartbrainlib",  # by occultism right now
+    "modonomicon",
+    "easyvillagers",
+    "ae2-forge",
+    "integrateddynamics",
+    "commoncapabilities",
+    "cyclopscore", # by integrateddynamics, required for class typing
+    "nature-compass-forge",
+    "tomstorage-forge",
+    "deep-resonance",
+    "rftools-base", # by deepresonance
+    "mcjtylib", # by deepresonance, required for class typing
+    "additional-lanterns-forge",
+    "supermartijn642s-core-lib-forge",
+    "powah-forge",
+    "powah-cloth-config-forge",
+    "guideme",
+    "automobility-forge",
+    "flux-networks",
+    "ars-nouveau",
+    "theurgy",
+    "geckolib-forge", # by occultism right now
+    "create-forge",
+    "projecte",
+    "emi-forge",
+    "gtceu",
+    "extendedae",
+    "glodium",
+    "kubejs-forge",
+    "rhino-forge"
+]
+externalMods-forge-integrations-active = [
+    "occultism",
+    "smartbrainlib",  # by occultism right now
+    "easyvillagers",
+    "ae2-forge",
+    "integrateddynamics",
+    "cyclopscore", # by integrateddynamics, required for class typing
+    "nature-compass-forge",
+    "tomstorage-forge",
+    "deep-resonance",
+    "rftools-base", # by deepresonance
+    "mcjtylib", # by deepresonance, required for class typing
+    "additional-lanterns-forge",
+    "powah-forge",
+    "flux-networks",
+    "ars-nouveau",
+    "theurgy",
+    "projecte",
+    "emi-forge",
+    "kubejs-forge",
+    "rhino-forge"
+]
+externalMods-forge-integrations-activedep = [
+    "curios-forge", # by occultism right now
+    "geckolib-forge", # by occultism right now
+    "modonomicon",  # by occultism right now
+    "commoncapabilities", # by integrateddynamics,
+    "supermartijn642s-core-lib-forge",  # required by additional-lanterns
+    "powah-cloth-config-forge",
+    "guideme",
+]

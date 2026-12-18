@@ -23,9 +23,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Verify tag belongs to 1.20
+      # The canonical 1.20.1 tag publishes the shared package once.
+      - name: Verify tag belongs to multiversion
         run: |
-          git fetch --no-tags origin 1.20
+          git fetch --no-tags origin multiversion
           git merge-base --is-ancestor "$GITHUB_SHA" FETCH_HEAD
 
       - name: Set up Node.js

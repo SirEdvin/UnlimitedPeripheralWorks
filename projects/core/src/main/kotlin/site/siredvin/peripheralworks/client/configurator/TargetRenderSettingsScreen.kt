@@ -92,7 +92,13 @@ class TargetRenderSettingsScreen(private val pos: BlockPos) : Screen(ModText.TAR
     }
 
     override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
+        //? if <1.21 {
         renderBackground(graphics)
+
+        //?} else {
+        /*renderBackground(graphics, mouseX, mouseY, partialTick)
+         */
+        //?}
         super.render(graphics, mouseX, mouseY, partialTick)
         graphics.drawCenteredString(font, title, width / 2, height / 2 - 52, 0xffffff)
     }

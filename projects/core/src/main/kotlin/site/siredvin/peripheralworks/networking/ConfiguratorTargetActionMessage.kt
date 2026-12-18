@@ -69,7 +69,13 @@ class ConfiguratorTargetActionMessage(
 
     companion object {
         @Suppress("DEPRECATION", "KotlinRedundantDiagnosticSuppress")
+        //? if <1.21 {
         private val PLACEHOLDER_MODE = ResourceLocation("minecraft", "empty")
+
+        //?} else {
+        /*private val PLACEHOLDER_MODE = ResourceLocation.fromNamespaceAndPath("minecraft", "empty")
+         */
+        //?}
         private const val MAX_WIRE_NAME_LENGTH = 256
     }
 }

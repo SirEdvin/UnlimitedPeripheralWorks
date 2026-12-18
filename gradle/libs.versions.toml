@@ -25,6 +25,7 @@ forgeconfigapirt-fabric = "8.0.0"
 modmenu = "7.2.1"
 # Forge dependencies
 forge = "47.3.39"
+neoforge = "21.1.265"
 forge-kotlin = "4.11.0"
 parchment = "2023.09.03"
 parchmentMc = "1.20.1"

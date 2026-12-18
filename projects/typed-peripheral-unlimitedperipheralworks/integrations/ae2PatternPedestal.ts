@@ -10,7 +10,11 @@ export type AE2PatternResource = {
     name: string;
     /** Finite positive safe integer representable by AE2; fluids use whole millibuckets on both loaders. */
     count: number;
-    /** Resource tag as compound SNBT, NOT an ItemDetail.nbt hash. Maximum 65536 UTF-8 bytes, depth 64. */
+    /** Exact resource data as compound SNBT, NOT an ItemDetail.nbt hash.
+     * Minecraft 1.20 uses resource NBT; 1.21 uses a data-component patch
+     * (e.g. {"minecraft:custom_data":{custom:"value"}}), including removed components.
+     * Maximum 65536 UTF-8 bytes, depth 64.
+     */
     snbt?: string;
 };
 /** Recipe-backed ingredients must be single items, not fluids. */

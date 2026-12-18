@@ -8,6 +8,12 @@ class FabricDataGenerators : DataGeneratorEntrypoint {
 
     override fun onInitializeDataGenerator(fabricDataGenerator: FabricDataGenerator) {
         val pack = fabricDataGenerator.createPack()
+        //? if <1.21 {
         ModDataProviders.add(FabricGeneratorSink(pack))
+
+        //?} else {
+        /*ModDataProviders.add(FabricGeneratorSink(pack, fabricDataGenerator.registries))
+         */
+        //?}
     }
 }

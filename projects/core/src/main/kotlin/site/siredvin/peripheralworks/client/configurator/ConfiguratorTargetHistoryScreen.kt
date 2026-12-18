@@ -80,7 +80,13 @@ class ConfiguratorTargetHistoryScreen : Screen(ModText.CONFIGURATOR_HISTORY_TITL
             EditBox(font, left, 62, panelWidth, 20, ModText.CONFIGURATOR_SETTINGS_NAME.text).apply {
                 setHint(ModText.CONFIGURATOR_SETTINGS_NAME.text)
                 setMaxLength(ConfiguratorTarget.MAX_NAME_LENGTH)
+                //? if <1.21 {
                 setValue(stack.takeIf { it.hasCustomHoverName() }?.hoverName?.string.orEmpty())
+
+                //?} else {
+                /*setValue(stack.takeIf { it.has(net.minecraft.core.component.DataComponents.CUSTOM_NAME) }?.hoverName?.string.orEmpty())
+                 */
+                //?}
             },
         )
         addRenderableWidget(Button.builder(ModText.CONFIGURATOR_HISTORY_APPLY.text) { sendSetting(ConfiguratorTargetActionMessage.Action.CONFIGURATOR_NAME, name.value) }.bounds(left, 88, panelWidth, 20).build())
@@ -152,7 +158,13 @@ class ConfiguratorTargetHistoryScreen : Screen(ModText.CONFIGURATOR_HISTORY_TITL
         return (stack.item as? UltimateConfigurator)?.takeIf { stack.`is`(Items.ULTIMATE_CONFIGURATOR.get()) && it.getActiveMode(stack) == null }
     }
 
+    //? if <1.21 {
     private fun snapshot(): String = minecraft?.player?.mainHandItem?.tag?.toString().orEmpty()
+
+    //?} else {
+    /*private fun snapshot(): String = minecraft?.player?.mainHandItem?.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA)?.copyTag()?.toString().orEmpty()
+     */
+    //?}
 
     private fun rebuild() {
         clearWidgets()
@@ -165,7 +177,13 @@ class ConfiguratorTargetHistoryScreen : Screen(ModText.CONFIGURATOR_HISTORY_TITL
     }
 
     override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
+        //? if <1.21 {
         renderBackground(graphics)
+
+        //?} else {
+        /*renderBackground(graphics, mouseX, mouseY, partialTick)
+         */
+        //?}
         super.render(graphics, mouseX, mouseY, partialTick)
         val panelWidth = (width - 24).coerceAtMost(420)
         val left = (width - panelWidth) / 2

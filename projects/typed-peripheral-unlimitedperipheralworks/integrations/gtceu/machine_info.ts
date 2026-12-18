@@ -1,4 +1,4 @@
-/** A server-thread snapshot from GTCEu 7.5.3, independent of Jade installation.
+/** A server-thread snapshot from GTCEu 7.5.3 (1.20.1) / 7.0.2 (1.21.1), independent of Jade installation.
  * Unsupported sections/fields are absent (nil in Lua). Numeric energy values may
  * lose precision beyond Lua's exact integer range; use the decimal Exact fields
  * for lossless stored/capacity values provided by GTCEu.
@@ -16,6 +16,7 @@ export interface MachineInfo {
         workingEnabled?: boolean;
         working?: boolean;
         state?: "idle" | "working" | "waiting" | "suspend";
+        /** GTCEu 7.5.3 only. */
         suspendAfterFinish?: boolean;
     };
     energy?: {

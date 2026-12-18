@@ -17,6 +17,7 @@ object FabricPeripheralWorksTestMod : ModInitializer {
             CctFixtureCommands.importFiles(it)
         }
         Testiarium.register(PeripheralWorksGameTests::class.java)
+        //? if <1.21 {
         if (FabricLoader.getInstance().isModLoaded("ae2")) {
             Testiarium.register(Class.forName("site.siredvin.peripheralworks.testmod.AE2GameTests"))
             Testiarium.register(Class.forName("site.siredvin.peripheralworks.testmod.AE2CraftingJobsGameTests"))
@@ -24,11 +25,16 @@ object FabricPeripheralWorksTestMod : ModInitializer {
             Testiarium.register(Class.forName("site.siredvin.peripheralworks.testmod.AE2WirelessTerminalGameTests"))
             Testiarium.register(Class.forName("site.siredvin.peripheralworks.testmod.AE2PatternPedestalGameTests"))
         }
+
+        //?}
         if (FabricLoader.getInstance().environmentType == EnvType.CLIENT) {
             Testiarium.register(Class.forName("site.siredvin.peripheralworks.testmod.NetworkManagerClientGameTests"))
+            //? if <1.21 {
             if (FabricLoader.getInstance().isModLoaded("ae2")) {
                 Testiarium.register(Class.forName("site.siredvin.peripheralworks.testmod.AE2PatternPedestalClientGameTests"))
             }
+
+            //?}
         }
         FabricTestiarium.registerTests()
     }

@@ -333,7 +333,13 @@ class NetworkManagerBlockEntity(blockPos: BlockPos, blockState: BlockState) :
             val displayPeripheralsTag = data.getCompound(DISPLAY_PERIPHERALS_TAG)
             displayPeripherals.clear()
             displayPeripheralsTag.allKeys.forEach {
+                //? if <1.21 {
                 displayPeripherals[it] = NbtUtils.readBlockPos(displayPeripheralsTag.getCompound(it))
+
+                //?} else {
+                /*displayPeripherals[it] = NbtUtils.readBlockPos(displayPeripheralsTag, it).get()
+                 */
+                //?}
             }
         }
         if (data.contains(PERIPHERAL_NAME)) {

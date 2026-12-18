@@ -414,7 +414,13 @@ class NetworkManagerScreen(private val pos: BlockPos) : Screen(ModText.NETWORK_M
     }
 
     override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
+        //? if <1.21 {
         renderBackground(graphics)
+
+        //?} else {
+        /*renderBackground(graphics, mouseX, mouseY, partialTick)
+         */
+        //?}
         super.render(graphics, mouseX, mouseY, partialTick)
         settingsLabels.forEach { (label, x, y) -> graphics.drawString(font, label, x, y, 0xffffff) }
         graphics.drawCenteredString(font, title, width / 2, 8, 0xffffff)

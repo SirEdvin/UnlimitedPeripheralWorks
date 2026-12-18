@@ -30,6 +30,7 @@ object DebugCommands {
                 },
             ),
         )
+        //? if <1.21 {
         dispatcher.register(
             literal(COMMAND).requires { it.hasPermission(ADMIN_PERMISSION_LEVEL) }.then(
                 literal("inspectItem").executes {
@@ -45,5 +46,7 @@ object DebugCommands {
                 },
             ),
         )
+
+        //?}
     }
 }

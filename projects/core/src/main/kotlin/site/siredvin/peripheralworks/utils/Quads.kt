@@ -33,7 +33,13 @@ data class QuadData(val x1: Float, val x2: Float, val y1: Float, val y2: Float, 
         data.getFloat("y2"),
         data.getFloat("z1"),
         data.getFloat("z2"),
+        //? if <1.21 {
         ResourceLocation(data.getString("texture")),
+
+        //?} else {
+        /*ResourceLocation.parse(data.getString("texture")),
+         */
+        //?}
         data.getInt("tint"),
         if (data.contains("opacity")) data.getFloat("opacity") else 1f,
     )
@@ -151,7 +157,13 @@ fun convertToQuadData(table: Map<*, *>): QuadData {
 
     @Suppress("DEPRECATION", "KotlinRedundantDiagnosticSuppress")
     val texture = if (table.containsKey("texture")) {
+        //? if <1.21 {
         ResourceLocation(table["texture"].toString())
+
+        //?} else {
+        /*ResourceLocation.parse(table["texture"].toString())
+         */
+        //?}
     } else {
         FlexibleStatue.WHITE_TEXTURE
     }

@@ -11,15 +11,34 @@ class GoldenSacrificialBowlPlugin(private val bowl: GoldenSacrificialBowlBlockEn
 
     @LuaFunction(mainThread = true)
     fun getCraftingInformation(): Map<String, Any>? {
+        //? if <1.21 {
         if (bowl.currentRitualRecipe == null) {
             return null
         }
+
+        //?} else {
+        /*val recipe = bowl.currentRitualRecipe?.value() ?: return null
+         */
+        //?}
         return mapOf(
+            //? if <1.21 {
             "pentacle" to bowl.currentRitualRecipe.pentacleId.toString(),
             "ritual" to bowl.currentRitualRecipe.ritual.ritualID,
+
+            //?} else {
+            /*"pentacle" to recipe.pentacleId.toString(),
+            "ritual" to recipe.ritualType.toString(),
+             */
+            //?}
             "itemUseFulfilled" to bowl.itemUseFulfilled(),
             "sacrificeFulfilled" to bowl.sacrificeFulfilled(),
+            //? if <1.21 {
             "leftTime" to bowl.currentRitualRecipe.duration - bowl.currentTime,
+
+            //?} else {
+            /*"leftTime" to recipe.duration - bowl.currentTime,
+             */
+            //?}
         )
     }
 }
