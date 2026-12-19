@@ -38,6 +38,8 @@ tasks.build {
 
 val config = subprojectShaking
 config.withKotlin.set(true)
+// Stonecutter needs the controller flags before the root configures each node's extras.
+listOf("core", "fabric", "forge").forEach { evaluationDependsOn(":$it") }
 subprojects {
     if (projectDir.parentFile.name != "versions") return@subprojects
     val mc = name
@@ -93,14 +95,14 @@ subprojects {
             }
         }
         afterEvaluate {
-            val resources = extensions.getByType<SourceSetContainer>().getByName("main").resources
-            val generated = listOf(file("src/generated/resources"), parent!!.file("src/generated/resources"))
-            gradle.projectsEvaluated {
-                resources.setSrcDirs(resources.srcDirs.filterNot { it.parentFile.name == "generated" } + generated)
-            }
             tasks.withType<ProcessResources>().configureEach { dependsOn(":core:$mc:stonecutterGenerate") }
             tasks.withType<Jar>().configureEach { dependsOn(":core:$mc:stonecutterGenerate") }
+            val main = extensions.getByType<SourceSetContainer>().getByName("main")
+            val excluded = (main.extensions.getByName("kotlin") as SourceDirectorySet).excludes
+            val sharedKotlin = parent!!.file("src/main/kotlin")
             tasks.named<Jar>("sourcesJar") {
+                // 0.10 omits compile-excluded integrations from inactive roots, but we publish their sources.
+                if (excluded.isNotEmpty()) from(sharedKotlin) { include(excluded) }
                 from(common.extensions.getByType<SourceSetContainer>().getByName("main").allSource)
                 duplicatesStrategy = DuplicatesStrategy.EXCLUDE
             }
