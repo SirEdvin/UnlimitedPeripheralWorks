@@ -8,7 +8,7 @@ This mod provide a lot of integrations and extension for minecraft and other mod
 
 ## Building and testing
 
-Start the Gradle wrapper on JDK 25. Install JDK 17 for Minecraft 1.20.1 (Fabric/Forge) and JDK 21 for 1.21.1 (Fabric/NeoForge). The `forge` tree selects the native loader for each game version. `core`, `fabric` and `forge` share sources under `projects/<tree>/src`; incompatible files and version-specific data live in `versions/<game>/src` under each tree. Keep the two TypeScript projects unversioned.
+Run the Gradle 9.9.1 wrapper on JDK 25 for Stonecutter 0.10.1, including in your IDE. Install JDK 17 for Minecraft 1.20.1 (Fabric/Forge) and JDK 21 for 1.21.1 (Fabric/NeoForge). The `forge` tree selects the native loader for each game version. `core`, `fabric` and `forge` share sources under `projects/<tree>/src`; incompatible files and version-specific data live in `versions/<game>/src` under each tree. Keep the two TypeScript projects unversioned.
 
 ```sh
 ./gradlew build --no-daemon
