@@ -80,7 +80,13 @@ class NetworkManagerColorPickerScreen(
     }
 
     override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
+        //? if <1.21 {
         renderBackground(graphics)
+
+        //?} else {
+        /*renderBackground(graphics, mouseX, mouseY, partialTick)
+         */
+        //?}
         super.render(graphics, mouseX, mouseY, partialTick)
         graphics.drawCenteredString(font, title, width / 2, (height - 150) / 2 - 18, 0xffffff)
         val previewLeft = width / 2 - 24

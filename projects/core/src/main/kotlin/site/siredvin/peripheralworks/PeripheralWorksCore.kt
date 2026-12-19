@@ -24,10 +24,22 @@ object PeripheralWorksCore {
 
     fun configureCreativeTab(builder: CreativeModeTab.Builder): CreativeModeTab.Builder = builder.icon { Blocks.PERIPHERAL_CASING.get().asItem().defaultInstance }
         .title(ModText.CREATIVE_TAB.text)
+        //? if <1.21 {
         .displayItems { _, output ->
+
+            //?} else {
+        /*.displayItems { context, output ->
+         */
+            //?}
             ModPlatform.holder.blocks.forEach { output.accept(it.get()) }
             ModPlatform.holder.items.forEach { output.accept(it.get()) }
+            //? if <1.21 {
             PeripheralWorksCommonHooks.registerUpgradesInCreativeTab(output)
+
+            //?} else {
+            /*site.siredvin.tweakium.modules.peripheral.util.CreativeTabUtil.enrichCreativeTabWithUpgrades(MOD_ID, output, context.holders)
+             */
+            //?}
         }
 
     fun configure(platform: ModInnerPlatform, ingredients: ModRecipeIngredients, blocks: ModBlocksReference) {

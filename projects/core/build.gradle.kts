@@ -10,7 +10,7 @@ val modVersion: String by extra
 val minecraftVersion: String by extra
 val modBaseName: String by extra
 
-spotless { kotlin { target("src/**/*.kt") } }
+val is121 = sc.current.parsed >= "1.21"
 
 baseShaking {
     projectPart.set("common")
@@ -19,8 +19,8 @@ baseShaking {
 }
 
 vanillaShaking {
-    accessWideners.add("src/main/resources/peripheralworks-common.accesswidener")
-    accessWideners.add("src/main/resources/peripheralworks.accesswidener")
+    accessWideners.add(parent!!.file("src/main/resources/peripheralworks-common.accesswidener").absolutePath)
+    accessWideners.add(file("src/main/resources/peripheralworks.accesswidener").absolutePath)
     shake()
 }
 
@@ -41,14 +41,24 @@ repositories {
 }
 
 dependencies {
-    implementation(libs.bundles.kotlin)
-    implementation(if (minimalTestEnvironment) libs.bundles.cccommon.minimal else libs.bundles.cccommon)
-    api(libs.bundles.apicommon)
-    compileOnly(libs.mixin)
-    add(testMod.implementationConfigurationName, libs.testiarium.core)
-    add(testMod.implementationConfigurationName, "site.siredvin:testiarium-core-1.20.1:${libs.versions.testiarium.get()}:test-mod@jar")
-    add(testMod.implementationConfigurationName, "site.siredvin:testiarium-core-1.20.1:${libs.versions.testiarium.get()}:cct-test-mod@jar")
-    add(testMod.compileOnlyConfigurationName, libs.bundles.cccommon)
+    if (is121) {
+        implementation(libs121.bundles.kotlin)
+        implementation(libs121.bundles.cccommon.minimal)
+        compileOnly(libs121.emi.common)
+        api(libs121.bundles.apicommon)
+        compileOnly(libs121.mixin)
+    } else {
+        implementation(libs.bundles.kotlin)
+        implementation(if (minimalTestEnvironment) libs.bundles.cccommon.minimal else libs.bundles.cccommon)
+        api(libs.bundles.apicommon)
+        compileOnly(libs.mixin)
+    }
+    val testiarium = (if (is121) libs121.testiarium.core else libs.testiarium.core).get().toString()
+    add(testMod.implementationConfigurationName, testiarium)
+    for (feature in listOf("test-mod", "cct-test-mod")) {
+        add(testMod.implementationConfigurationName, "$testiarium:$feature@jar")
+    }
+    add(testMod.compileOnlyConfigurationName, if (is121) libs121.bundles.cccommon else libs.bundles.cccommon)
 }
 
 tasks.named<ProcessResources>(testMod.processResourcesTaskName) {

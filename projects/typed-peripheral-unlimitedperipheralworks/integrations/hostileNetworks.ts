@@ -7,7 +7,7 @@ export type NeuralModelIdentity = {
 };
 
 export type NeuralModelProgression = {
-    /** Lowercase native tier name, including Extra HNN's autonomous through omnipotent tiers. */
+    /** Native tier name, including data-driven HNN tiers and Extra HNN's autonomous through omnipotent tiers. */
     rank: string;
     /** Total accumulated native data (not progress within the current tier). */
     data: number;
@@ -29,6 +29,7 @@ export type NeuralModelDetail =
     | { kind: "combined"; models: NeuralModelIdentity[]; progression: NeuralModelProgression };
 
 /** Detailed queries only. Absent on blank, malformed, unresolved and unrelated items.
+ * This entity-based API does not expose HNN 6.5 block models or combined models containing them.
  * Combined models preserve constituent order/duplicates and have one shared progression.
  * Nullable fields are absent in Lua when nil; inspection never changes the stack.
  * Upstream item-name failures on malformed models are not intercepted and can fail the query.
@@ -50,6 +51,7 @@ export interface LootFabricator extends IPeripheral {
     /** Returns the 1-based selection, or null/nil if unset or stale. */
     getSelectedLoot(entity: string): number | null;
     /** Select a finite integer in 1..getLoot(entity).length, or clear with null/nil.
+     * On HNN 6.5+, selects native fixed mode, replacing any queue for this model.
      * Zero and invalid indices raise errors without changing state. Lua omission also clears.
      * Entity aliases sharing a native model share the selection on this machine.
      * Persists through native saves; does not consume resources or produce loot itself.

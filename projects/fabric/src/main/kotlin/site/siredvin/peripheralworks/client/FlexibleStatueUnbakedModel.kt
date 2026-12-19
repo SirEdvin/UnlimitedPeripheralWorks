@@ -18,6 +18,9 @@ object FlexibleStatueUnbakedModel : UnbakedModel {
         modelBaker: ModelBaker,
         function: Function<Material, TextureAtlasSprite>,
         modelState: ModelState,
+        //? if <1.21 {
         resourceLocation: ResourceLocation,
+
+        //?}
     ): BakedModel = FlexibleStatueModel
 }

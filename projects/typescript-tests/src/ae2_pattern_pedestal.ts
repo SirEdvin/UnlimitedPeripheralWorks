@@ -21,8 +21,10 @@ check(target.getPattern().state === "blank", "Blank state is wrong");
 const [unchanged] = target.clearPattern();
 check(unchanged === false, "Clearing a blank should return false");
 const item = (name: string, snbt?: string): AE2PatternIngredient => ({ type: "item", name, count: 1, snbt });
+const components = _HOST.includes("Minecraft 1.21");
+const custom = (value: string) => components ? `{"minecraft:custom_data":{custom:"${value}"}}` : `{custom:"${value}"}`;
 const processing: AE2ProcessingDefinition = {
-    inputs: [item("minecraft:cobblestone", '{custom:"value"}'), { type: "fluid", name: "minecraft:water", count: 1000, snbt: '{custom:"fluid"}' }, item("minecraft:cobblestone", '{custom:"value"}')],
+    inputs: [item("minecraft:cobblestone", custom("value")), { type: "fluid", name: "minecraft:water", count: 1000, snbt: custom("fluid") }, item("minecraft:cobblestone", custom("value"))],
     outputs: [item("minecraft:diamond"), { type: "fluid", name: "minecraft:lava", count: 250 }],
 };
 const grid = new LuaTable<number, AE2PatternIngredient>();
@@ -32,7 +34,7 @@ const stonecutting = { recipeId: "minecraft:stone_slab_from_stone_stonecutting",
 const smithing = {
     recipeId: "minecraft:netherite_sword_smithing",
     template: item("minecraft:netherite_upgrade_smithing_template"),
-    base: item("minecraft:diamond_sword", '{Damage:7,display:{Name:\'{"text":"Exact sword"}\'}}'),
+    base: item("minecraft:diamond_sword", components ? '{"minecraft:damage":7,"minecraft:custom_name":\'{"text":"Exact sword"}\'}' : '{Damage:7,display:{Name:\'{"text":"Exact sword"}\'}}'),
     addition: item("minecraft:netherite_ingot"), substitute: false,
 };
 const encoders: (() => Fallible<true>)[] = [

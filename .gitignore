@@ -32,6 +32,7 @@ bin/
 # fabric
 
 run/
+**/src/generated/resources/.cache/
 
 .env
 UnlimitedPeripheralWorks-*

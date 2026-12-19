@@ -84,8 +84,14 @@ class InformativeRegistryPeripheral(
                     )
                 },
                 { _level, it ->
+                    //? if <1.21 {
                     @Suppress("DEPRECATION", "KotlinRedundantDiagnosticSuppress")
                     val entityType = PlatformRegistries.ENTITY_TYPES.get(ResourceLocation(it))
+
+                    //?} else {
+                    /*val entityType = PlatformRegistries.ENTITY_TYPES.get(ResourceLocation.parse(it))
+                     */
+                    //?}
                     val data: MutableMap<String, Any> = mutableMapOf()
                     data["category"] = entityType.category.name
                     data["type"] = entityType.description.string
@@ -101,8 +107,14 @@ class InformativeRegistryPeripheral(
                     MethodResult.of(PlatformRegistries.ITEMS.keySet().map(ResourceLocation::toString))
                 },
                 { _level, it ->
+                    //? if <1.21 {
                     @Suppress("DEPRECATION", "KotlinRedundantDiagnosticSuppress")
                     val item = PlatformRegistries.ITEMS.get(ResourceLocation(it))
+
+                    //?} else {
+                    /*val item = PlatformRegistries.ITEMS.get(ResourceLocation.parse(it))
+                     */
+                    //?}
                     if (item == net.minecraft.world.item.Items.AIR) {
                         return@addList MethodResult.of(null)
                     }
@@ -119,8 +131,14 @@ class InformativeRegistryPeripheral(
                     MethodResult.of(PlatformRegistries.BLOCKS.keySet().map(ResourceLocation::toString))
                 },
                 { _level, it ->
+                    //? if <1.21 {
                     @Suppress("DEPRECATION", "KotlinRedundantDiagnosticSuppress")
                     val blockState = PlatformRegistries.BLOCKS.get(ResourceLocation(it)).defaultBlockState()
+
+                    //?} else {
+                    /*val blockState = PlatformRegistries.BLOCKS.get(ResourceLocation.parse(it)).defaultBlockState()
+                     */
+                    //?}
                     if (blockState.`is`(Blocks.AIR)) {
                         return@addList MethodResult.of(null)
                     }
@@ -137,8 +155,14 @@ class InformativeRegistryPeripheral(
                     MethodResult.of(PlatformRegistries.FLUIDS.keySet().map(ResourceLocation::toString))
                 },
                 { _level, it ->
+                    //? if <1.21 {
                     @Suppress("DEPRECATION", "KotlinRedundantDiagnosticSuppress")
                     val fluid = PlatformRegistries.FLUIDS.get(ResourceLocation(it))
+
+                    //?} else {
+                    /*val fluid = PlatformRegistries.FLUIDS.get(ResourceLocation.parse(it))
+                     */
+                    //?}
                     if (fluid == Fluids.EMPTY) {
                         return@addList MethodResult.of(null)
                     }
