@@ -1,5 +1,7 @@
 import net.darkhax.curseforgegradle.TaskPublishCurseForge
 import site.siredvin.peripheralium.gradle.mavenDependencies
+import java.security.MessageDigest
+import java.util.HexFormat
 import java.util.UUID
 
 @Suppress("DSL_SCOPE_VIOLATION")
@@ -91,6 +93,18 @@ if (minimalTestEnvironment) {
 }
 
 repositories {
+    // Resolve only the pinned distribution, never the moving snapshot or its development dependencies.
+    exclusiveContent {
+        forRepository {
+            ivy {
+                name = "GTCEuPinned"
+                url = uri("https://maven.gtceu.com/com/gregtechceu/gtceu/")
+                patternLayout { artifact("[module]/7.1.0-SNAPSHOT/[module]-[revision].[ext]") }
+                metadataSources { artifact() }
+            }
+        }
+        filter { includeModule("com.gregtechceu.gtceu", "gtceu-1.21.1") }
+    }
     maven {
         url = uri("https://cursemaven.com")
         content { includeModule("curse.maven", "extra-hostile-neural-networks-1162278") }
@@ -307,6 +321,11 @@ neoForge {
 
 val extractEmbeddedIntegrationDependencies by tasks.register<Copy>("extractEmbeddedIntegrationDependencies") {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    val gtceuJar = embeddedIntegrationDependencies.single { it.name == "gtceu-1.21.1-${libs121.versions.gregtech.get()}.jar" }
+    val digest = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(gtceuJar.readBytes()))
+    check(digest == "2ff0f11bbcc5198724d932bb9e1d5b4b2796391e9bb323a3331fbf989b239527") {
+        "Unexpected GTCEu distribution: $digest"
+    }
     from(embeddedIntegrationDependencies.map { zipTree(it) }) {
         include(
             "META-INF/jarjar/Registrate-MC1.21-1.3.0+67.jar",

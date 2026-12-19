@@ -76,7 +76,7 @@ mcjtylib = "9B2CiAN5"
 easyvillagers = "uXQvvtUt"
 emi-forge = "5sIPA1To"
 flux-networks = "6089446"
-gregtech = "iFPVZs0V" # GTCEu 1.21.1 7.0.2 (latest published NeoForge version)
+gregtech = "7.1.0-20250727.073327-6" # GTCEu #3542: dedicated server fix, commit 5a74802
 integrateddynamics = "tG3ZKTep"
 commoncapabilities = "c50bCinZ"
 cyclopscore = "vEjxRv40"
@@ -218,7 +218,7 @@ powah-cloth-config-forge = {module = "maven.modrinth:cloth-config", version.ref=
 guideme = {module = "maven.modrinth:guideme", version.ref="guideme"}
 automobility-forge = {module = "maven.modrinth:automobility", version.ref="automobility-forge"}
 flux-networks = {module = "curse.maven:flux-networks-248020", version.ref="flux-networks"}
-gtceu = {module = "maven.modrinth:gregtechceu-modern", version.ref="gregtech"}
+gtceu = {module = "com.gregtechceu.gtceu:gtceu-1.21.1", version.ref="gregtech"}
 [plugins]
 kotlin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 vanillaGradle = { id = "org.spongepowered.gradle.vanilla", version.ref = "sponge"}
