@@ -33,7 +33,8 @@ val testMod = sourceSets.create("testMod") {
 
 val minimalTestEnvironment = providers.gradleProperty("minimalTestEnvironment").isPresent
 if (minimalTestEnvironment) {
-    sourceSets.main { kotlin.exclude("site/siredvin/peripheralworks/integrations/**") }
+    // Filter compilation, not Stonecutter generation: Fabric 1.21.1 still consumes the shared EMI sources.
+    tasks.compileKotlin { exclude("site/siredvin/peripheralworks/integrations/**") }
 }
 
 repositories {
